@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suite-command-center-ui
+  namespace: suite
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: suite-command-center-ui
+  template:
+    metadata:
+      labels:
+        app: suite-command-center-ui
+    spec:
+      containers:
+        - name: ui
+          image: registry.suite.home.arpa:5000/suite-command-center-ui:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: API_BASE_URL
+              value: "http://suite-command-center-api.suite.svc.cluster.local"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: suite-command-center-ui
+  namespace: suite
+spec:
+  selector:
+    app: suite-command-center-ui
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000

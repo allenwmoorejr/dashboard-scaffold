@@ -1,0 +1,2 @@
+resources:
+  - argocd/root-app-of-apps.yaml
